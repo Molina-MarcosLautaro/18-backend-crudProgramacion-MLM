@@ -1,12 +1,11 @@
 import { Router } from "express";
+import { prueba } from "../controllers/servicios.controllers.js";
 
 const router = Router();
 // aqui diseñamos todas las rutas para trabajar con los servicios
 // get - post - put o patch - delete
 
-router.route("/test").get((req, res) => {
-    console.log('Consulta de prueba')
-    res.send('Esto es un ejemplo de repuesta desde el backend')
-});
+router.route("/test").get(prueba);
+rputer.route("/").post(crearServicios);
 
-export default router
+export default router;
