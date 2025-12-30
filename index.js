@@ -3,9 +3,8 @@ import router from './src/routes/index.routes.js'
 
 //instanciar la clase server
 const server = new Server();
-
-// agregar las rutas del proyecto 
-// agregar las rutas delrpoyecto
+//http://localhost:3000/api/servicios/test
+//agregar las rutas del proyecto
 server.app.use('/api', router)
 
 //invocar al metodo listen
