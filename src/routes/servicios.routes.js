@@ -22,7 +22,7 @@ router
   .get(listarServicios);
 router
   .route("/:id")
-  .get(obtenerServicioId)
+  .get(validacionServicio, obtenerServicioId)
   .put([validacionServicio, validacionIdServicio], editarServicio)
   .delete(validacionIdServicio, borrarServicio);
 
