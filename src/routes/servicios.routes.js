@@ -9,6 +9,7 @@ import {
 } from "../controllers/servicios.controllers.js";
 import validacionServicio from "../middlewares/validacionServicio.js";
 import validacionIdServicio from "../middlewares/validacionidServicio.js";
+import verificarJWT from "../middlewares/verificarJWT.js";
 
 const router = Router();
 //aqui diseñamos todas las rutas para trabajar con los servicios
@@ -18,12 +19,12 @@ router.route("/test").get(prueba);
 //http://localhost:3000/api/servicios
 router
   .route("/")
-  .post([validacionServicio], crearServicio)
+  .post([verificarJWT, validacionServicio], crearServicio)
   .get(listarServicios);
 router
   .route("/:id")
   .get(validacionServicio, obtenerServicioId)
-  .put([validacionServicio, validacionIdServicio], editarServicio)
-  .delete(validacionIdServicio, borrarServicio);
+  .put([verificarJWT, validacionServicio, validacionIdServicio], editarServicio)
+  .delete([verificarJWT,validacionIdServicio], borrarServicio);
 
 export default router;
