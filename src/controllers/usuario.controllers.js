@@ -1,4 +1,4 @@
-// import generarJWT from "../helpers/generarJWT.js";
+import generarJWT from "../helpers/generarJWT.js";
 import Usuario from "../models/usuario.js";
 import bcrypt from "bcrypt";
 
@@ -56,13 +56,13 @@ export const login = async (req, res) => {
         .json({ mensaje: "Credenciales incorrectas - password" });
     }
     // informar al front que debe loguear al usuario
-    // const token = generarJWT(usuarioBuscado._id);
+    const token = generarJWT(usuarioBuscado._id);
     res
       .status(200)
       .json({
         mensaje: "Login exitoso",
         nombre: usuarioBuscado.nombre,
-        // token,
+        token,
       });
   } catch (error) {
     console.error(error);
